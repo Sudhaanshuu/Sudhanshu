@@ -1,121 +1,86 @@
 import React from 'react';
 import { SERVICES } from '../data/portfolioData';
-import { FloatingDots, SectionBadge, WaveSeparator } from './OrganicShapes';
+import { FloatingDots } from './OrganicShapes';
 import { ServiceIcon3D } from './TechIcons';
 import Reveal from './Reveal';
-import { Layers } from 'lucide-react';
-
-const SERVICE_STYLES = [
-  {
-    card: 'surface-card',
-    stripe: 'stripe-teal',
-    chip: 'surface-icon-chip',
-    badge: 'badge-soft',
-    titleAccent: 'text-primary-dark',
-    dot: 'bg-primary',
-  },
-  {
-    card: 'surface-card-accent',
-    stripe: 'stripe-coral',
-    chip: 'surface-icon-chip-accent',
-    badge: 'badge-accent-soft',
-    titleAccent: 'text-accent',
-    dot: 'bg-accent',
-  },
-  {
-    card: 'surface-card-multi',
-    stripe: 'stripe-ink',
-    chip: 'surface-icon-chip-ink',
-    badge: 'badge-ink-soft',
-    titleAccent: 'text-ink',
-    dot: 'bg-primary-dark',
-  },
-  {
-    card: 'surface-card-accent',
-    stripe: 'stripe-mix',
-    chip: 'surface-icon-chip-coral',
-    badge: 'badge-accent-soft',
-    titleAccent: 'text-accent',
-    dot: 'bg-accent',
-  },
-];
 
 const Services: React.FC = () => {
   return (
     <section
       id="services"
-      className="relative bg-background pt-12 sm:pt-16 lg:pt-20 overflow-x-clip"
+      className="relative bg-background py-20 sm:py-24 lg:py-28 overflow-x-clip scroll-mt-20 sm:scroll-mt-24"
     >
-      <FloatingDots className="hidden md:block absolute right-10 top-14 w-24 h-24 opacity-75" />
+      <FloatingDots className="hidden md:block absolute right-10 top-16 w-24 h-24 opacity-75" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 lg:pb-20">
-        <Reveal className="text-center max-w-2xl mx-auto">
-          <SectionBadge
-            variant="accent"
-            icon={<Layers className="w-3.5 h-3.5 text-accent" />}
-            className="mb-4"
-          >
-            What I Do
-          </SectionBadge>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-ink tracking-tight">
-            Services I <span className="text-accent">Offer</span>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal className="max-w-2xl px-1 sm:px-0">
+          <span className="inline-block px-3.5 py-1.5 rounded-lg badge-accent-soft text-xs font-extrabold uppercase tracking-[0.14em] mb-4">
+            Capabilities
+          </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-ink tracking-tight leading-[1.14]">
+            What I <span className="text-accent">Build</span> &amp;{' '}
+            <span className="text-primary-dark">Deliver</span>
           </h2>
-          <p className="mt-2.5 text-[15px] sm:text-base text-muted font-medium">
-            Engineering fast, secure, intelligent, and thoughtfully crafted digital products.
+          <p className="mt-3.5 text-[15px] sm:text-base text-muted font-medium leading-relaxed">
+            From frontend architecture to applied AI pipelines and web security reviews.
           </p>
         </Reveal>
 
-        <div className="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
-          {SERVICES.map((service, index) => {
-            const st = SERVICE_STYLES[index % SERVICE_STYLES.length];
-            const darkIcon = index === 2 || index === 3;
-            return (
-              <Reveal key={service.id} delayMs={index * 70}>
+        <Reveal delayMs={80} className="mt-10 sm:mt-14">
+          <div className="border border-line rounded-3xl overflow-hidden bg-surface grid grid-cols-1 md:grid-cols-2">
+            {SERVICES.map((service, index) => {
+              const isCoral = index % 2 === 1;
+              const cellBorders = [
+                index < 2 ? 'md:border-b md:border-line-soft' : '',
+                index % 2 === 0 ? 'md:border-r md:border-line-soft' : '',
+                index < SERVICES.length - 1 ? 'border-b border-line-soft md:border-b-0' : '',
+              ]
+                .filter(Boolean)
+                .join(' ');
+
+              return (
                 <article
-                  className={`${st.card} rounded-3xl h-full flex flex-col hover:-translate-y-1.5 group`}
+                  key={service.id}
+                  className={`p-8 sm:p-10 lg:p-11 flex flex-col justify-between transition-colors ${
+                    isCoral ? 'hover:bg-accent/[0.03]' : 'hover:bg-primary-soft/25'
+                  } ${cellBorders}`}
                 >
-                  <div className="p-6 flex flex-col flex-grow">
-                    <div className="flex items-center mb-4">
-                      <div
-                        className={`w-14 h-14 rounded-2xl ${st.chip} flex items-center justify-center transition-transform duration-300 group-hover:scale-105`}
+                  <div>
+                    <div className="flex items-start justify-between gap-4 mb-6">
+                      <span
+                        className={`px-2.5 py-1 rounded-md font-mono text-xs font-extrabold tracking-widest ${
+                          isCoral ? 'badge-accent-soft' : 'badge-soft'
+                        }`}
                       >
-                        <ServiceIcon3D
-                          type={service.icon}
-                          className={`w-10 h-10 ${darkIcon ? 'brightness-110' : ''}`}
-                        />
-                      </div>
+                        0{index + 1}
+                      </span>
+                      <ServiceIcon3D type={service.icon} className="w-11 h-11 flex-shrink-0" />
                     </div>
 
-                    <h3 className={`text-lg font-extrabold tracking-tight ${st.titleAccent}`}>
+                    <h3 className="text-xl font-extrabold tracking-tight text-ink">
                       {service.title}
                     </h3>
-                    <p className="mt-1.5 text-sm font-semibold text-ink">
+                    <p
+                      className={`mt-1 text-sm font-bold ${
+                        isCoral ? 'text-accent' : 'text-primary-dark'
+                      }`}
+                    >
                       {service.description}
                     </p>
-                    <p className="mt-2 text-[13px] text-muted leading-relaxed flex-grow">
+                    <p className="mt-3 text-sm text-muted leading-relaxed">
                       {service.details}
                     </p>
-
-                    <div className="mt-4 pt-3.5 border-t border-line-soft flex flex-wrap gap-1.5">
-                      {service.highlights.map((tag) => (
-                        <span
-                          key={tag}
-                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold ${st.badge}`}
-                        >
-                          <span className={`w-1.5 h-1.5 rounded-full ${st.dot}`} aria-hidden="true" />
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
                   </div>
-                </article>
-              </Reveal>
-            );
-          })}
-        </div>
-      </div>
 
-      <WaveSeparator className="h-14 sm:h-20 lg:h-24 -mb-px" variant="soft" />
+                  <p className="mt-7 pt-4 border-t border-line-soft text-xs font-semibold text-ink/80 tracking-wide">
+                    {service.highlights.join(' \u00B7 ')}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+        </Reveal>
+      </div>
     </section>
   );
 };

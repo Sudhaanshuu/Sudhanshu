@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Briefcase, Cpu, ShieldCheck, Terminal } from 'lucide-react';
+import { ArrowRight, Briefcase, Terminal } from 'lucide-react';
 import { SITE_INFO } from '../data/portfolioData';
 import { CornerCoralAccent, FloatingDots, OrganicBackdropBlob, SectionBadge } from './OrganicShapes';
 
@@ -7,9 +7,8 @@ const Hero: React.FC = () => {
   return (
     <section
       id="home"
-      className="relative bg-background pt-28 sm:pt-32 lg:pt-36 pb-10 sm:pb-14 lg:pb-16 overflow-x-clip overflow-y-visible"
+      className="relative bg-background pt-28 sm:pt-32 lg:pt-36 pb-10 sm:pb-14 lg:pb-16 overflow-x-clip overflow-y-visible scroll-mt-0"
     >
-      {/* Clean coral corner accents matching reference */}
       <CornerCoralAccent
         position="top-right"
         className="w-36 h-36 sm:w-48 sm:h-48 lg:w-60 lg:h-60 opacity-95"
@@ -37,26 +36,23 @@ const Hero: React.FC = () => {
             </p>
 
             <p className="mt-3.5 text-[15px] sm:text-base text-muted leading-relaxed max-w-xl">
-              I engineer modern, scalable full-stack web experiences, build practical AI-powered
-              utilities, and explore offensive &amp; defensive cybersecurity — from OWASP auditing
-              and privacy-first architectures to turning bold ideas into fast, secure products that
-              people actually trust and use every day.
+              I build full-stack web products, run neural matting models directly in the browser
+              with WebGPU/WASM, and audit web applications for practical security — from clean
+              frontends to production APIs.
             </p>
 
-            {/* Quick specialty pills mixing teal, coral & ink */}
-            <div className="mt-5 flex flex-wrap gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold badge-soft">
-                <Cpu className="w-3.5 h-3.5 text-primary" />
-                AI Engineering
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold badge-accent-soft">
-                <ShieldCheck className="w-3.5 h-3.5 text-accent" />
-                Web Security &amp; Audits
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold badge-ink-soft">
-                Full Stack Architecture
-              </span>
-            </div>
+            <p className="mt-4 text-xs sm:text-[13px] font-semibold tracking-wide text-primary-dark">
+              AI Engineer at TCS &middot; Creator of{' '}
+              <a
+                href="https://www.pixir.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-primary/40 underline-offset-4 hover:text-accent transition-colors"
+              >
+                Pixir.in
+              </a>{' '}
+              &middot; {SITE_INFO.location}
+            </p>
 
             <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
               <a
@@ -76,7 +72,7 @@ const Hero: React.FC = () => {
             </div>
           </div>
 
-          {/* Right 3D Developer Illustration (Swapped from About Me!) */}
+          {/* Right 3D Developer Illustration */}
           <div className="lg:col-span-6 xl:col-span-6 relative flex items-center justify-center">
             <div className="relative w-full max-w-[460px] sm:max-w-[540px] lg:max-w-[590px] aspect-[4/3] flex items-center justify-center">
               <OrganicBackdropBlob
@@ -95,13 +91,13 @@ const Hero: React.FC = () => {
               />
 
               <picture className="relative z-10 w-[94%] sm:w-[96%] flex justify-center">
-                <source srcSet="/images/about-developer.webp" type="image/webp" />
+                <source srcSet="/images/hero-developer.webp" type="image/webp" />
                 <img
-                  src="/images/about-developer.png"
+                  src="/images/hero-developer.png"
                   alt="3D illustration of Sudhanshu Kumar wearing glasses and a teal hoodie working on a silver laptop with an S monogram"
                   className="w-full h-auto object-contain illustration-blend animate-float-slow select-none"
-                  width={980}
-                  height={876}
+                  width={1327}
+                  height={1186}
                   fetchPriority="high"
                 />
               </picture>

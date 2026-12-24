@@ -11,7 +11,6 @@ const FinalCta: React.FC = () => {
     >
       <Reveal className="max-w-7xl mx-auto">
         <div className="cta-banner-bg relative rounded-[32px] sm:rounded-[40px] px-6 sm:px-12 lg:px-16 py-14 sm:py-16 lg:py-20 text-center overflow-hidden">
-          {/* Flowing organic wave overlays using only CSS vars */}
           <svg
             viewBox="0 0 1200 320"
             fill="none"
@@ -36,13 +35,11 @@ const FinalCta: React.FC = () => {
             />
           </svg>
 
-          {/* Botanical leaf cluster on left */}
           <BotanicalLeafCluster
             tone="dark"
             className="hidden sm:block absolute -left-4 -bottom-6 w-36 h-36 lg:w-44 lg:h-44 opacity-90"
           />
 
-          {/* Subtle floating geometric accents on right */}
           <div
             className="pointer-events-none select-none hidden sm:block absolute right-10 lg:right-20 top-1/2 -translate-y-1/2"
             aria-hidden="true"
@@ -55,13 +52,12 @@ const FinalCta: React.FC = () => {
             </svg>
           </div>
 
-          {/* Copy & Coral CTA */}
           <div className="relative z-10 max-w-2xl mx-auto">
-            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-surface tracking-tight leading-tight">
-              Ready to Work Together?
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-surface tracking-tight leading-tight">
+              Need an engineer for your next build or audit?
             </h2>
             <p className="mt-3 text-base sm:text-lg text-primary-soft font-medium">
-              Let&apos;s build something amazing together.
+              Open to full-stack product work, applied AI systems, and web security reviews.
             </p>
             <div className="mt-7 sm:mt-8">
               <a

@@ -1,14 +1,14 @@
 import React from 'react';
-import { Briefcase, GraduationCap, History, MapPin } from 'lucide-react';
+import { Briefcase, GraduationCap, MapPin } from 'lucide-react';
 import { EDUCATION_DATA, EXPERIENCE_DATA } from '../data/portfolioData';
-import { CornerCoralAccent, OrganicBackdropBlob, SectionBadge } from './OrganicShapes';
+import { CornerCoralAccent, OrganicBackdropBlob } from './OrganicShapes';
 import Reveal from './Reveal';
 
 const Experience: React.FC = () => {
   return (
     <section
       id="experience"
-      className="relative section-tint-teal py-16 sm:py-20 lg:py-24 overflow-x-clip"
+      className="relative section-tint-teal py-16 sm:py-20 lg:py-24 overflow-x-clip scroll-mt-20 sm:scroll-mt-24"
     >
       <CornerCoralAccent
         position="top-left"
@@ -20,23 +20,18 @@ const Experience: React.FC = () => {
           {/* Left Timeline Column */}
           <div className="lg:col-span-7">
             <Reveal>
-              <SectionBadge
-                variant="accent"
-                icon={<History className="w-3.5 h-3.5 text-accent" />}
-                className="mb-4"
-              >
-                My Journey
-              </SectionBadge>
-              <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-ink leading-[1.12] tracking-tight">
-                Experience &amp; <span className="text-accent">Education</span>
+              <span className="inline-block px-3.5 py-1.5 rounded-lg badge-accent-soft text-xs font-extrabold uppercase tracking-[0.14em] mb-4">
+                Career &amp; Education
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-ink leading-[1.12] tracking-tight">
+                Experience &amp; <span className="text-accent">Academic</span> Background
               </h2>
               <p className="mt-2.5 text-[15px] sm:text-base text-muted">
-                A journey of engineering AI systems, shipping full-stack products, and giving back
-                to open source.
+                Roles in enterprise AI engineering, full-stack product delivery, and open source.
               </p>
             </Reveal>
 
-            {/* EXPERIENCE GROUP — Heading sits cleanly OUTSIDE the vertical timeline line (zero overlap!) */}
+            {/* Experience Timeline */}
             <div className="mt-9">
               <div className="flex items-center gap-3 mb-5">
                 <span className="w-10 h-10 rounded-2xl surface-icon-chip-teal flex items-center justify-center flex-shrink-0">
@@ -115,7 +110,7 @@ const Experience: React.FC = () => {
               </div>
             </div>
 
-            {/* EDUCATION GROUP — Separate heading & timeline container (zero overlap!) */}
+            {/* Education Timeline */}
             <div className="mt-10">
               <div className="flex items-center gap-3 mb-5">
                 <span className="w-10 h-10 rounded-2xl surface-icon-chip-coral flex items-center justify-center flex-shrink-0">
@@ -153,7 +148,7 @@ const Experience: React.FC = () => {
                             {edu.years}
                           </span>
                         </div>
-                        <p className="mt-2.5 inline-flex items-center gap-2 px-3 py-1 rounded-full badge-soft text-xs font-bold">
+                        <p className="mt-2.5 text-xs font-bold text-muted">
                           CGPA: <span className="text-ink">{edu.cgpa}</span>
                         </p>
                       </div>
@@ -167,7 +162,7 @@ const Experience: React.FC = () => {
           {/* Right 3D Trophy & Books Illustration (sticky on desktop) */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 flex flex-col items-center">
             <Reveal delayMs={100} className="w-full max-w-[420px] sm:max-w-[460px]">
-              <div className="relative aspect-[4/3] flex items-center justify-center">
+              <div className="relative aspect-[854/729] flex items-center justify-center">
                 <OrganicBackdropBlob
                   variant="experience"
                   className="absolute inset-0 w-[108%] h-[108%] -left-[4%] -top-[4%]"
@@ -188,32 +183,11 @@ const Experience: React.FC = () => {
                     src="/images/experience-trophy-books.png"
                     alt="3D golden trophy resting on stacked teal hardcover books surrounded by botanical leaves"
                     className="w-full h-auto object-contain illustration-blend animate-float-slow select-none"
-                    width={920}
-                    height={785}
+                    width={854}
+                    height={729}
                     loading="eager"
                   />
                 </picture>
-              </div>
-
-              <div className="mt-5 surface-card rounded-3xl p-6 text-center">
-                <p className="text-xs font-extrabold uppercase tracking-widest text-accent">
-                  Core Focus
-                </p>
-                <p className="mt-2 text-sm text-muted leading-relaxed">
-                  Combining AI engineering at TCS, full-stack product craftsmanship, open-source
-                  collaboration, and hands-on web security to ship dependable software.
-                </p>
-                <div className="mt-4 flex flex-wrap justify-center gap-2">
-                  <span className="badge-soft px-3 py-1 rounded-full text-[11px] font-bold">
-                    AI Engineering
-                  </span>
-                  <span className="badge-accent-soft px-3 py-1 rounded-full text-[11px] font-bold">
-                    Cybersecurity
-                  </span>
-                  <span className="badge-ink-soft px-3 py-1 rounded-full text-[11px] font-bold">
-                    Open Source
-                  </span>
-                </div>
               </div>
             </Reveal>
           </div>

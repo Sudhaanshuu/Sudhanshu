@@ -106,67 +106,6 @@ export const OrganicBackdropBlob: React.FC<{
   );
 };
 
-export const WaveSeparator: React.FC<{
-  className?: string;
-  flip?: boolean;
-  variant?: 'soft' | 'deep';
-}> = ({ className = '', flip = false, variant = 'soft' }) => {
-  const gradId = `waveGrad-${variant}-${flip ? 'f' : 'n'}`;
-  const gradId2 = `waveGrad2-${variant}-${flip ? 'f' : 'n'}`;
-
-  return (
-    <svg
-      viewBox="0 0 1440 110"
-      fill="none"
-      preserveAspectRatio="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={`w-full block pointer-events-none select-none ${flip ? 'rotate-180' : ''} ${className}`}
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id={gradId} x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
-          <stop
-            offset="0%"
-            stopColor={variant === 'deep' ? 'var(--color-primary-dark)' : 'var(--color-primary)'}
-            stopOpacity={variant === 'deep' ? '0.88' : '0.28'}
-          />
-          <stop
-            offset="55%"
-            stopColor="var(--color-primary-soft)"
-            stopOpacity={variant === 'deep' ? '0.68' : '0.78'}
-          />
-          <stop
-            offset="100%"
-            stopColor="var(--color-primary)"
-            stopOpacity={variant === 'deep' ? '0.62' : '0.22'}
-          />
-        </linearGradient>
-        <linearGradient id={gradId2} x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
-          <stop
-            offset="0%"
-            stopColor="var(--color-primary)"
-            stopOpacity={variant === 'deep' ? '0.35' : '0.16'}
-          />
-          <stop offset="50%" stopColor="var(--color-primary-soft)" stopOpacity="0.48" />
-          <stop
-            offset="100%"
-            stopColor="var(--color-primary)"
-            stopOpacity={variant === 'deep' ? '0.45' : '0.18'}
-          />
-        </linearGradient>
-      </defs>
-      <path
-        d="M0,48 C240,104 480,8 760,52 C1040,96 1260,18 1440,54 L1440,110 L0,110 Z"
-        fill={`url(#${gradId2})`}
-      />
-      <path
-        d="M0,74 C220,30 460,108 740,66 C1020,24 1260,92 1440,64 L1440,110 L0,110 Z"
-        fill={`url(#${gradId})`}
-      />
-    </svg>
-  );
-};
-
 export const BotanicalLeafCluster: React.FC<{
   className?: string;
   tone?: 'light' | 'dark';
@@ -183,7 +122,6 @@ export const BotanicalLeafCluster: React.FC<{
       className={`pointer-events-none select-none ${className}`}
       aria-hidden="true"
     >
-      {/* Center tall leaf */}
       <path
         d="M78 172 C56 120 62 56 106 16 C126 64 118 128 78 172 Z"
         fill={leafMain}
@@ -195,7 +133,6 @@ export const BotanicalLeafCluster: React.FC<{
         strokeLinecap="round"
         opacity="0.6"
       />
-      {/* Left leaf */}
       <path
         d="M74 172 C28 144 8 92 26 44 C64 68 82 122 74 172 Z"
         fill={leafDeep}
@@ -208,7 +145,6 @@ export const BotanicalLeafCluster: React.FC<{
         strokeLinecap="round"
         opacity="0.45"
       />
-      {/* Right leaf */}
       <path
         d="M84 174 C118 148 154 112 164 68 C126 84 94 126 84 174 Z"
         fill={leafDeep}
