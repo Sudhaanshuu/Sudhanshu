@@ -7,10 +7,10 @@ const FinalCta: React.FC = () => {
   return (
     <section
       aria-label="Call to action"
-      className="relative bg-background px-4 sm:px-6 lg:px-8 pt-4 pb-12 sm:pb-16 overflow-x-clip"
+      className="relative bg-background px-3.5 sm:px-6 lg:px-8 pt-2 sm:pt-4 pb-8 sm:pb-16 overflow-x-clip"
     >
       <Reveal className="max-w-7xl mx-auto">
-        <div className="cta-banner-bg relative rounded-[32px] sm:rounded-[40px] px-6 sm:px-12 lg:px-16 py-14 sm:py-16 lg:py-20 text-center overflow-hidden">
+        <div className="cta-banner-bg relative rounded-2xl sm:rounded-[40px] px-4 sm:px-12 lg:px-16 py-7 sm:py-16 lg:py-20 text-center overflow-hidden">
           <svg
             viewBox="0 0 1200 320"
             fill="none"
@@ -53,19 +53,19 @@ const FinalCta: React.FC = () => {
           </div>
 
           <div className="relative z-10 max-w-2xl mx-auto">
-            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-surface tracking-tight leading-tight">
+            <h2 className="text-lg sm:text-4xl lg:text-[44px] font-extrabold text-surface tracking-tight leading-tight">
               Need an engineer for your next build or audit?
             </h2>
-            <p className="mt-3 text-base sm:text-lg text-primary-soft font-medium">
+            <p className="mt-1.5 sm:mt-3 text-xs sm:text-lg text-primary-soft font-medium">
               Open to full-stack product work, applied AI systems, and web security reviews.
             </p>
-            <div className="mt-7 sm:mt-8">
+            <div className="mt-4 sm:mt-8">
               <a
                 href="#contact"
-                className="btn-accent inline-flex items-center gap-2 px-8 py-4 rounded-full text-[15px] sm:text-base font-bold"
+                className="btn-accent inline-flex items-center gap-1.5 sm:gap-2 px-5 py-2.5 sm:px-8 sm:py-4 rounded-full text-xs sm:text-base font-bold"
               >
                 Contact Me
-                <ArrowRight className="w-4 h-4" strokeWidth={2.6} />
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={2.6} />
               </a>
             </div>
           </div>

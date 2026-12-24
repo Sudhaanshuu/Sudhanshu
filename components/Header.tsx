@@ -62,16 +62,16 @@ const Header: React.FC = () => {
         isScrolled ? 'surface-nav-scrolled' : ''
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-16 sm:h-[68px] flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <div className="h-14 sm:h-[68px] flex items-center justify-between gap-3 sm:gap-4">
           {/* Brand */}
           <a
             href="#home"
-            className="flex items-center gap-2.5 flex-shrink-0 group"
+            className="flex items-center gap-2 sm:gap-2.5 flex-shrink-0 group"
             aria-label={`${SITE_INFO.brandFirst} ${SITE_INFO.brandLast} Home`}
           >
-            <BrandMark className="w-9 h-9 sm:w-10 sm:h-10 transition-transform duration-300 group-hover:scale-105" />
-            <span className="leading-[1.08] font-extrabold text-[15px] sm:text-base tracking-tight text-ink">
+            <BrandMark className="w-8 h-8 sm:w-10 sm:h-10 transition-transform duration-300 group-hover:scale-105" />
+            <span className="leading-[1.08] font-extrabold text-[13.5px] sm:text-base tracking-tight text-ink">
               <span className="block">{SITE_INFO.brandFirst}</span>
               <span className="block text-accent">{SITE_INFO.brandLast}</span>
             </span>
@@ -117,9 +117,9 @@ const Header: React.FC = () => {
               onClick={() => setIsMenuOpen((prev) => !prev)}
               aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={isMenuOpen}
-              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl badge-accent-soft text-accent transition-transform active:scale-95"
+              className="lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl badge-accent-soft text-accent transition-transform active:scale-95"
             >
-              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {isMenuOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <Menu className="w-4 h-4 sm:w-5 sm:h-5" />}
             </button>
           </div>
         </div>
@@ -128,10 +128,10 @@ const Header: React.FC = () => {
       {/* Full-width crisp Mobile Drawer */}
       {isMenuOpen && (
         <nav
-          className="lg:hidden border-t border-line bg-surface px-4 sm:px-6 py-4 shadow-lg"
+          className="lg:hidden border-t border-line bg-surface px-3.5 sm:px-6 py-3 sm:py-4 shadow-lg"
           aria-label="Mobile navigation"
         >
-          <div className="max-w-7xl mx-auto flex flex-col gap-1">
+          <div className="max-w-7xl mx-auto flex flex-col gap-0.5 sm:gap-1">
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;
               return (
@@ -142,7 +142,7 @@ const Header: React.FC = () => {
                     setActiveId(item.id);
                     setIsMenuOpen(false);
                   }}
-                  className={`flex items-center justify-between px-4 py-3 rounded-xl text-[15px] font-semibold transition-colors ${
+                  className={`flex items-center justify-between px-3.5 py-2 sm:px-4 sm:py-3 rounded-xl text-sm sm:text-[15px] font-semibold transition-colors ${
                     isActive
                       ? 'badge-accent-soft text-ink'
                       : 'text-ink hover:bg-primary-soft'
@@ -158,7 +158,7 @@ const Header: React.FC = () => {
             <a
               href="#contact"
               onClick={() => setIsMenuOpen(false)}
-              className="mt-2 sm:hidden inline-flex items-center justify-center gap-2 btn-accent px-5 py-3 rounded-full text-[15px] font-bold"
+              className="mt-2 sm:hidden inline-flex items-center justify-center gap-2 btn-accent px-4 py-2.5 rounded-full text-sm font-bold"
             >
               Let&apos;s Talk
               <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
