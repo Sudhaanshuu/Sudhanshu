@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { BrainCircuit, ChevronDown, Cloud, Code2, Database, Server, Wrench } from 'lucide-react';
 import { FEATURED_TECH_STACK, SkillGroup, VERIFIED_SKILL_GROUPS } from '../data/portfolioData';
-import { FloatingDots, SectionBadge } from './OrganicShapes';
+import { FloatingDots } from './OrganicShapes';
 import { TechBadgeIcon } from './TechIcons';
 import Reveal from './Reveal';
 
-const GroupIcon: React.FC<{ icon: SkillGroup['icon'] }> = ({ icon }) => {
-  const cls = 'w-5 h-5 text-surface';
+const GroupIcon: React.FC<{ icon: SkillGroup['icon']; coral: boolean }> = ({ icon, coral }) => {
+  const cls = `w-4 h-4 ${coral ? 'text-accent' : 'text-primary-dark'}`;
   switch (icon) {
     case 'code':
       return <Code2 className={cls} />;
@@ -24,32 +24,13 @@ const GroupIcon: React.FC<{ icon: SkillGroup['icon'] }> = ({ icon }) => {
   }
 };
 
-const TECH_ACCENTS = [
-  { card: 'surface-card-accent', stripe: 'stripe-coral', label: 'badge-accent-soft' },
-  { card: 'surface-card', stripe: 'stripe-teal', label: 'badge-soft' },
-  { card: 'surface-card-multi', stripe: 'stripe-mix', label: 'badge-soft' },
-  { card: 'surface-card', stripe: 'stripe-ink', label: 'badge-ink-soft' },
-  { card: 'surface-card', stripe: 'stripe-teal', label: 'badge-soft' },
-  { card: 'surface-card-accent', stripe: 'stripe-coral', label: 'badge-accent-soft' },
-  { card: 'surface-card-multi', stripe: 'stripe-mix', label: 'badge-ink-soft' },
-];
-
-const GROUP_STYLES = [
-  { card: 'surface-card', stripe: 'stripe-teal', chip: 'surface-icon-chip-teal', pill: 'badge-soft', altPill: 'badge-accent-soft' },
-  { card: 'surface-card-accent', stripe: 'stripe-coral', chip: 'surface-icon-chip-coral', pill: 'badge-accent-soft', altPill: 'badge-soft' },
-  { card: 'surface-card-multi', stripe: 'stripe-ink', chip: 'surface-icon-chip-ink', pill: 'badge-ink-soft', altPill: 'badge-soft' },
-  { card: 'surface-card-accent', stripe: 'stripe-mix', chip: 'surface-icon-chip-coral', pill: 'badge-soft', altPill: 'badge-accent-soft' },
-  { card: 'surface-card', stripe: 'stripe-teal', chip: 'surface-icon-chip-teal', pill: 'badge-ink-soft', altPill: 'badge-soft' },
-  { card: 'surface-card-multi', stripe: 'stripe-coral', chip: 'surface-icon-chip-ink', pill: 'badge-accent-soft', altPill: 'badge-ink-soft' },
-];
-
 const Skills: React.FC = () => {
   const [showAllGroups, setShowAllGroups] = useState(true);
 
   return (
     <section
       id="skills"
-      className="relative section-tint-teal py-16 sm:py-20 lg:py-24 overflow-x-clip"
+      className="relative section-tint-teal py-16 sm:py-20 lg:py-24 overflow-x-clip scroll-mt-20 sm:scroll-mt-24"
     >
       <FloatingDots className="hidden sm:block absolute right-6 lg:right-14 top-20 w-20 h-16 opacity-80" />
 
@@ -57,28 +38,25 @@ const Skills: React.FC = () => {
         <Reveal>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <SectionBadge
-                variant="accent"
-                icon={<Code2 className="w-3.5 h-3.5 text-accent" />}
-                className="mb-4"
-              >
-                My Skills
-              </SectionBadge>
+              <span className="inline-block px-3.5 py-1.5 rounded-lg badge-accent-soft text-xs font-extrabold uppercase tracking-[0.14em] mb-4">
+                Technical Stack
+              </span>
               <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-ink tracking-tight">
-                Tech Stack &amp; <span className="text-accent">Skills</span>
+                Languages, <span className="text-primary-dark">Frameworks</span> &amp;{' '}
+                <span className="text-accent">Tools</span>
               </h2>
-              <p className="mt-2 text-[15px] sm:text-base text-muted">
-                A continuous learner crafting full-stack, AI, and security-first solutions.
+              <p className="mt-2.5 text-[15px] sm:text-base text-muted">
+                Core technologies I use across full-stack web apps, applied AI, and security tooling.
               </p>
             </div>
 
             <button
               type="button"
               onClick={() => setShowAllGroups((prev) => !prev)}
-              className="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-full badge-soft text-sm font-bold text-primary-dark hover:text-accent transition-colors"
+              className="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-line bg-surface text-sm font-bold text-ink hover:text-accent hover:border-accent/40 transition-colors"
               aria-expanded={showAllGroups}
             >
-              {showAllGroups ? 'Hide Full Breakdown' : 'Show Full Breakdown'}
+              {showAllGroups ? 'Compact View' : 'Full Matrix'}
               <ChevronDown
                 className={`w-4 h-4 transition-transform duration-200 ${
                   showAllGroups ? 'rotate-180' : ''
@@ -88,79 +66,55 @@ const Skills: React.FC = () => {
           </div>
         </Reveal>
 
-        {/* Reference-matched floating horizontal tech cards with multi-tone 55/25/20 accents */}
-        <div className="mt-8 sm:mt-10 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3.5 sm:gap-4">
-          {FEATURED_TECH_STACK.map((tech, idx) => {
-            const st = TECH_ACCENTS[idx % TECH_ACCENTS.length];
-            return (
-              <Reveal
+        {/* Minimal horizontal icon rail */}
+        <Reveal delayMs={60} className="mt-8 sm:mt-10">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+            {FEATURED_TECH_STACK.map((tech, idx) => (
+              <div
                 key={tech.id}
-                delayMs={idx * 45}
-                className={
+                className={`border border-line-soft bg-surface/90 rounded-2xl px-3 py-4 flex flex-col items-center justify-center text-center transition-colors ${
+                  idx % 3 === 0 ? 'hover:border-accent/45' : 'hover:border-primary/45'
+                } ${
                   idx === FEATURED_TECH_STACK.length - 1
                     ? 'col-span-2 sm:col-span-2 lg:col-span-1'
                     : ''
-                }
+                }`}
               >
+                <TechBadgeIcon id={tech.id} className="w-8 h-8 mb-2" />
+                <span className="text-[13px] font-bold text-ink leading-tight">{tech.name}</span>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+
+        {/* Structured specification rows */}
+        {showAllGroups && (
+          <Reveal delayMs={100} className="mt-10">
+            <div className="border-t border-line grid grid-cols-1 md:grid-cols-2 gap-x-10">
+              {VERIFIED_SKILL_GROUPS.map((group, idx) => (
                 <div
-                  className={`${st.card} rounded-2xl flex flex-col h-full hover:-translate-y-1.5 group`}
+                  key={group.category}
+                  className="py-5 border-b border-line-soft flex flex-col sm:flex-row sm:items-baseline justify-between gap-3"
                 >
-                  <div className="px-3 py-5 flex flex-col items-center justify-center text-center flex-grow">
-                    <div className="w-12 h-12 rounded-xl surface-icon-chip flex items-center justify-center mb-2.5 transition-transform duration-300 group-hover:scale-110">
-                      <TechBadgeIcon id={tech.id} className="w-9 h-9" />
-                    </div>
-                    <span className="text-[13.5px] font-extrabold text-ink leading-tight">
-                      {tech.name}
-                    </span>
-                    <span className={`mt-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold ${st.label}`}>
-                      {tech.category}
-                    </span>
+                  <div className="flex items-center gap-2.5 flex-shrink-0">
+                    <GroupIcon icon={group.icon} coral={idx % 2 === 1} />
+                    <h3 className="text-sm font-extrabold text-ink">{group.category}</h3>
+                  </div>
+
+                  <div className="flex flex-wrap sm:justify-end gap-1.5">
+                    {group.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="px-2.5 py-1 rounded-md bg-surface/90 border border-line-soft text-xs font-semibold text-ink/90"
+                      >
+                        {skill}
+                      </span>
+                    ))}
                   </div>
                 </div>
-              </Reveal>
-            );
-          })}
-        </div>
-
-        {/* Organized verified skills with rich multi-tone cards */}
-        {showAllGroups && (
-          <div className="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {VERIFIED_SKILL_GROUPS.map((group, idx) => {
-              const st = GROUP_STYLES[idx % GROUP_STYLES.length];
-              return (
-                <Reveal key={group.category} delayMs={idx * 55}>
-                  <article
-                    className={`${st.card} rounded-3xl h-full flex flex-col hover:-translate-y-1`}
-                  >
-                    <div className="p-6 flex flex-col flex-grow">
-                      <div className="flex items-center gap-3 mb-4">
-                        <div
-                          className={`w-11 h-11 rounded-2xl ${st.chip} flex items-center justify-center flex-shrink-0`}
-                        >
-                          <GroupIcon icon={group.icon} />
-                        </div>
-                        <h3 className="text-[16px] font-extrabold text-ink leading-snug">
-                          {group.category}
-                        </h3>
-                      </div>
-                      <div className="flex flex-wrap gap-2">
-                        {group.skills.map((skill, sIdx) => (
-                          <span
-                            key={skill}
-                            className={`px-3 py-1.5 rounded-full text-xs font-bold ${
-                              sIdx % 3 === 0 ? st.altPill : st.pill
-                            }`}
-                          >
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </article>
-                </Reveal>
-              );
-            })}
-          </div>
+              ))}
+            </div>
+          </Reveal>
         )}
       </div>
     </section>

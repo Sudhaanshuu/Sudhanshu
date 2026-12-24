@@ -10,7 +10,6 @@ import {
   Linkedin,
   Mail,
   MapPin,
-  Phone,
 } from 'lucide-react';
 import { FEATURED_LIVE_PROJECTS, SITE_INFO } from '../data/portfolioData';
 import BrandMark from './BrandMark';
@@ -150,11 +149,18 @@ const Footer: React.FC = () => {
                   <span className="break-all">{SITE_INFO.email}</span>
                 </a>
               </li>
-              <li className="flex items-center gap-2.5 text-muted font-semibold">
-                <span className="w-8 h-8 rounded-xl surface-icon-chip flex items-center justify-center flex-shrink-0">
-                  <Phone className="w-4 h-4 text-primary-dark" />
-                </span>
-                <span>{SITE_INFO.phone}</span>
+              <li>
+                <a
+                  href={SITE_INFO.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2.5 text-muted hover:text-primary-dark font-semibold transition-colors"
+                >
+                  <span className="w-8 h-8 rounded-xl surface-icon-chip flex items-center justify-center flex-shrink-0">
+                    <Linkedin className="w-4 h-4 text-primary-dark" />
+                  </span>
+                  <span>linkedin.com/in/sudhanshuu</span>
+                </a>
               </li>
               <li className="flex items-center gap-2.5 text-muted font-semibold">
                 <span className="w-8 h-8 rounded-xl surface-icon-chip flex items-center justify-center flex-shrink-0">
@@ -174,20 +180,15 @@ const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Rich Legal & Utility Bar */}
-        <div className="mt-10 pt-6 pb-8 sm:pb-0 border-t border-line flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left px-4 sm:px-0">
-          <div className="space-y-1">
-            <p className="text-xs sm:text-[13px] font-semibold text-ink">
-              &copy; {new Date().getFullYear()} {SITE_INFO.brandFirst} {SITE_INFO.brandLast}. All
-              rights reserved.
-            </p>
-            <p className="text-[11px] font-medium text-muted">
-              Built with React, TypeScript &amp; centralized 8-variable theming.
-            </p>
-          </div>
+        {/* Bottom Legal & Utility Bar — right-padded on md+ to sit completely clear of the botanical leaf decoration */}
+        <div className="mt-10 pt-6 pb-12 md:pb-1 md:pr-28 lg:pr-32 border-t border-line flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+          <p className="text-xs sm:text-[13px] font-semibold text-ink">
+            &copy; {new Date().getFullYear()} {SITE_INFO.brandFirst} {SITE_INFO.brandLast}. All
+            rights reserved.
+          </p>
 
           <p className="text-xs sm:text-sm font-semibold text-ink">
-            Building a smarter, safer digital{' '}
+            {SITE_INFO.tagline.replace(/\s*world\.$/, '')}{' '}
             <span className="whitespace-nowrap inline-flex items-center gap-1.5 align-middle">
               world.
               <Heart
@@ -208,10 +209,10 @@ const Footer: React.FC = () => {
         </div>
       </div>
 
-      {/* Bottom-right botanical leaf decoration tucked safely clear of mobile copyright */}
+      {/* Bottom-right botanical leaf decoration placed clear of Back to Top */}
       <BotanicalLeafCluster
         tone="dark"
-        className="pointer-events-none select-none absolute -right-3 -bottom-4 sm:-right-4 sm:-bottom-5 w-16 h-16 sm:w-28 sm:h-28 lg:w-32 lg:h-32 opacity-45 sm:opacity-80"
+        className="pointer-events-none select-none absolute -right-3 -bottom-4 sm:-right-3 sm:-bottom-5 w-16 h-16 sm:w-24 sm:h-24 lg:w-28 lg:h-28 opacity-45 md:opacity-80"
       />
     </footer>
   );

@@ -1,98 +1,92 @@
 import React from 'react';
 import { Award, Cloud, Crown, FileBadge2, Medal, Trophy } from 'lucide-react';
 import { ACHIEVEMENTS_DATA, AchievementItem } from '../data/portfolioData';
-import { SectionBadge } from './OrganicShapes';
 import Reveal from './Reveal';
 
-const AchievementIcon: React.FC<{ icon: AchievementItem['icon'] }> = ({ icon }) => {
-  const cls = 'w-6 h-6 text-surface';
+const AchievementIcon: React.FC<{ icon: AchievementItem['icon']; accent: boolean }> = ({
+  icon,
+  accent,
+}) => {
+  const cls = `w-5 h-5 ${accent ? 'text-accent' : 'text-primary-dark'}`;
   switch (icon) {
     case 'trophy':
-      return <Trophy className={cls} strokeWidth={2.2} />;
+      return <Trophy className={cls} strokeWidth={2} />;
     case 'medal':
-      return <Medal className={cls} strokeWidth={2.2} />;
+      return <Medal className={cls} strokeWidth={2} />;
     case 'cloud':
-      return <Cloud className={cls} strokeWidth={2.2} />;
+      return <Cloud className={cls} strokeWidth={2} />;
     case 'crown':
-      return <Crown className={cls} strokeWidth={2.2} />;
+      return <Crown className={cls} strokeWidth={2} />;
     case 'certificate':
-      return <FileBadge2 className={cls} strokeWidth={2.2} />;
+      return <FileBadge2 className={cls} strokeWidth={2} />;
     case 'award':
     default:
-      return <Award className={cls} strokeWidth={2.2} />;
+      return <Award className={cls} strokeWidth={2} />;
   }
 };
-
-const ACH_STYLES = [
-  { card: 'surface-card-accent', stripe: 'stripe-coral', chip: 'surface-icon-chip-coral', badge: 'badge-date-accent', issuer: 'text-accent' },
-  { card: 'surface-card', stripe: 'stripe-teal', chip: 'surface-icon-chip-teal', badge: 'badge-date', issuer: 'text-primary-dark' },
-  { card: 'surface-card-multi', stripe: 'stripe-ink', chip: 'surface-icon-chip-ink', badge: 'badge-ink-soft', issuer: 'text-ink' },
-  { card: 'surface-card', stripe: 'stripe-mix', chip: 'surface-icon-chip-teal', badge: 'badge-date', issuer: 'text-primary-dark' },
-  { card: 'surface-card-accent', stripe: 'stripe-coral', chip: 'surface-icon-chip-coral', badge: 'badge-date-accent', issuer: 'text-accent' },
-  { card: 'surface-card-multi', stripe: 'stripe-teal', chip: 'surface-icon-chip-ink', badge: 'badge-ink-soft', issuer: 'text-ink' },
-];
 
 const Achievements: React.FC = () => {
   return (
     <section
       id="achievements"
-      className="relative bg-background py-16 sm:py-20 lg:py-24 overflow-x-clip"
+      className="relative bg-background py-16 sm:py-20 lg:py-24 overflow-x-clip scroll-mt-20 sm:scroll-mt-24"
     >
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <SectionBadge
-              variant="accent"
-              icon={<Trophy className="w-3.5 h-3.5 text-accent" />}
-              className="mb-4"
-            >
-              Milestones
-            </SectionBadge>
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-ink tracking-tight">
-              Achievements &amp; <span className="text-accent">Recognition</span>
-            </h2>
-            <p className="mt-2 text-[15px] sm:text-base text-muted">
-              Verified competitive ranks, hackathons, certifications, and championship honors.
-            </p>
-          </div>
+        <Reveal>
+          <span className="inline-block px-3.5 py-1.5 rounded-lg badge-soft text-xs font-extrabold uppercase tracking-[0.14em] mb-4">
+            Honors &amp; Milestones
+          </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-ink tracking-tight">
+            Competitions, <span className="text-primary-dark">Ranks</span> &amp;{' '}
+            <span className="text-accent">Certifications</span>
+          </h2>
+          <p className="mt-2.5 text-[15px] sm:text-base text-muted">
+            Competitive programming ranks, hackathons, and verified technical credentials.
+          </p>
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {ACHIEVEMENTS_DATA.map((item, idx) => {
-            const st = ACH_STYLES[idx % ACH_STYLES.length];
-            return (
-              <Reveal key={item.id} delayMs={idx * 60}>
-                <article
-                  className={`${st.card} rounded-3xl h-full flex flex-col hover:-translate-y-1.5 group`}
+        <Reveal delayMs={80} className="mt-10">
+          <ul className="border-t border-line grid grid-cols-1 lg:grid-cols-2 gap-x-12">
+            {ACHIEVEMENTS_DATA.map((item, idx) => {
+              const isCoral = idx % 2 === 0;
+              return (
+                <li
+                  key={item.id}
+                  className="py-5 border-b border-line-soft flex items-start justify-between gap-4"
                 >
-                  <div className="p-6 flex flex-col flex-grow">
-                    <div className="flex items-start justify-between gap-3 mb-4">
-                      <div
-                        className={`w-12 h-12 rounded-2xl ${st.chip} flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105`}
-                      >
-                        <AchievementIcon icon={item.icon} />
-                      </div>
-                      <span className={`${st.badge} px-3 py-1 rounded-full text-xs font-bold`}>
-                        {item.year ?? 'Verified'}
-                      </span>
+                  <div className="flex items-start gap-3.5 min-w-0">
+                    <span className="mt-0.5 flex-shrink-0">
+                      <AchievementIcon icon={item.icon} accent={isCoral} />
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="text-base font-extrabold text-ink leading-snug">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 text-sm text-muted leading-relaxed">{item.detail}</p>
                     </div>
-                    <h3 className="text-[17px] font-extrabold text-ink leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-muted leading-relaxed flex-grow">
-                      {item.detail}
-                    </p>
-                    {item.issuer && (
-                      <div className="mt-4 pt-3 border-t border-line-soft">
-                        <p className={`text-xs font-extrabold ${st.issuer}`}>{item.issuer}</p>
-                      </div>
-                    )}
                   </div>
-                </article>
-              </Reveal>
-            );
-          })}
-        </div>
+
+                  {(item.issuer || item.year) && (
+                    <div className="text-right flex-shrink-0 tabular-nums">
+                      {item.issuer && (
+                        <p
+                          className={`text-xs font-bold ${
+                            isCoral ? 'text-accent' : 'text-primary-dark'
+                          }`}
+                        >
+                          {item.issuer}
+                        </p>
+                      )}
+                      {item.year && (
+                        <p className="mt-0.5 text-xs font-semibold text-muted">{item.year}</p>
+                      )}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );

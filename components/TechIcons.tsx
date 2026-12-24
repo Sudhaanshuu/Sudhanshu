@@ -1,9 +1,5 @@
 import React from 'react';
 
-interface IconProps {
-  className?: string;
-}
-
 /* Strictly using the 8 centralized CSS variables (--color-*) */
 
 export const TechBadgeIcon: React.FC<{ id: string; className?: string }> = ({
@@ -159,73 +155,6 @@ export const TechBadgeIcon: React.FC<{ id: string; className?: string }> = ({
   }
 };
 
-export const ProjectBrandIcon: React.FC<{
-  type: 'leaf' | 'shield' | 'cube';
-  className?: string;
-}> = ({ type, className = 'w-12 h-12' }) => {
-  if (type === 'leaf') {
-    return (
-      <svg viewBox="0 0 56 56" fill="none" className={className} aria-hidden="true">
-        <defs>
-          <linearGradient id="projLeafG" x1="8" y1="6" x2="48" y2="50" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="var(--color-primary)" />
-            <stop offset="100%" stopColor="var(--color-primary-dark)" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M14 44 C10 26 20 12 44 10 C46 32 34 46 14 44 Z"
-          fill="url(#projLeafG)"
-        />
-        <path
-          d="M14 44 C22 33 32 23 41 13"
-          stroke="var(--color-primary-soft)"
-          strokeWidth="2.8"
-          strokeLinecap="round"
-          opacity="0.8"
-        />
-      </svg>
-    );
-  }
-
-  if (type === 'shield') {
-    return (
-      <svg viewBox="0 0 56 56" fill="none" className={className} aria-hidden="true">
-        <defs>
-          <linearGradient id="projShieldG" x1="10" y1="6" x2="46" y2="50" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="var(--color-primary)" />
-            <stop offset="100%" stopColor="var(--color-primary-dark)" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M28 6 46 13v15c0 12.2-7.8 19.6-18 22.8C17.8 47.6 10 40.2 10 28V13L28 6Z"
-          fill="url(#projShieldG)"
-        />
-        <path
-          d="M28 11 41.5 16.2V27.6c0 9.4-5.6 15.2-13.5 18V11Z"
-          fill="var(--color-primary-soft)"
-          opacity="0.18"
-        />
-        <path
-          d="m20 28.5 5.4 5.4 10.6-11"
-          stroke="var(--color-surface)"
-          strokeWidth="4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    );
-  }
-
-  return (
-    <svg viewBox="0 0 56 56" fill="none" className={className} aria-hidden="true">
-      <path d="M28 7 47 18 28 29 9 18 28 7Z" fill="var(--color-primary-soft)" />
-      <path d="M9 18 28 29v20L9 38V18Z" fill="var(--color-accent)" />
-      <path d="M47 18 28 29v20l19-11V18Z" fill="var(--color-primary-dark)" />
-      <path d="M28 7 47 18 28 29 9 18 28 7Z" stroke="var(--color-primary)" strokeWidth="1.8" strokeLinejoin="round" />
-    </svg>
-  );
-};
-
 export const ServiceIcon3D: React.FC<{
   type: 'web' | 'security' | 'ai' | 'design';
   className?: string;
@@ -284,15 +213,3 @@ export const ServiceIcon3D: React.FC<{
       );
   }
 };
-
-export const WaveHandBadgeIcon: React.FC<IconProps> = ({ className = 'w-4 h-4' }) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-    <path
-      d="M7 11.5V6.5a1.5 1.5 0 0 1 3 0V11M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10.5V6a1.5 1.5 0 0 1 3 0v6M16 11.5V8.5a1.5 1.5 0 0 1 3 0v5.5c0 4-3 7-7 7h-.5a6.5 6.5 0 0 1-5.8-3.6L3.6 13.3a1.5 1.5 0 0 1 2.7-1.3L7 13.5"
-      stroke="var(--color-accent)"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);

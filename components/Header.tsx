@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import BrandMark from './BrandMark';
 import { NAV_ITEMS, SITE_INFO } from '../data/portfolioData';
@@ -7,26 +7,32 @@ const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeId, setActiveId] = useState('home');
+  const headerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
       setIsScrolled(y > 20);
 
-      if (window.innerHeight + y >= document.documentElement.scrollHeight - 60) {
+      if (window.innerHeight + y >= document.documentElement.scrollHeight - 48) {
         setActiveId('contact');
         return;
       }
 
-      const offset = Math.max(180, window.innerHeight * 0.36);
-      let current = 'home';
-      for (const item of NAV_ITEMS) {
+      const headerHeight = headerRef.current?.getBoundingClientRect().height ?? 68;
+      const activationY = headerHeight + Math.min(110, Math.round(window.innerHeight * 0.14));
+
+      const orderedSections = NAV_ITEMS.map((item) => {
         const el = document.getElementById(item.id);
-        if (el) {
-          const top = el.getBoundingClientRect().top;
-          if (top <= offset) {
-            current = item.id;
-          }
+        return el ? { id: item.id, top: el.getBoundingClientRect().top } : null;
+      })
+        .filter((entry): entry is { id: string; top: number } => entry !== null)
+        .sort((a, b) => a.top - b.top);
+
+      let current = 'home';
+      for (const section of orderedSections) {
+        if (section.top <= activationY) {
+          current = section.id;
         }
       }
       setActiveId(current);
@@ -34,7 +40,11 @@ const Header: React.FC = () => {
 
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -47,6 +57,7 @@ const Header: React.FC = () => {
 
   return (
     <header
+      ref={headerRef}
       className={`fixed top-0 left-0 right-0 z-50 w-full surface-nav transition-all duration-300 ${
         isScrolled ? 'surface-nav-scrolled' : ''
       }`}
@@ -74,6 +85,7 @@ const Header: React.FC = () => {
                 <a
                   key={item.id}
                   href={item.href}
+                  onClick={() => setActiveId(item.id)}
                   className={`relative px-3.5 py-2 text-[14px] font-semibold transition-colors ${
                     isActive ? 'text-primary-dark' : 'text-ink hover:text-accent'
                   }`}
@@ -126,7 +138,10 @@ const Header: React.FC = () => {
                 <a
                   key={item.id}
                   href={item.href}
-                  onClick={() => setIsMenuOpen(false)}
+                  onClick={() => {
+                    setActiveId(item.id);
+                    setIsMenuOpen(false);
+                  }}
                   className={`flex items-center justify-between px-4 py-3 rounded-xl text-[15px] font-semibold transition-colors ${
                     isActive
                       ? 'badge-accent-soft text-ink'
