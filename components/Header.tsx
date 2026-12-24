@@ -1,68 +1,155 @@
-
-import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
-
-const navLinks = [
-  { href: '#home', label: 'Home' },
-  { href: '#about', label: 'About' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#projects', label: 'Projects' },
-];
+import React, { useEffect, useState } from 'react';
+import { ArrowRight, Menu, X } from 'lucide-react';
+import BrandMark from './BrandMark';
+import { NAV_ITEMS, SITE_INFO } from '../data/portfolioData';
 
 const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeId, setActiveId] = useState('home');
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
+      const y = window.scrollY;
+      setIsScrolled(y > 20);
+
+      if (window.innerHeight + y >= document.documentElement.scrollHeight - 60) {
+        setActiveId('contact');
+        return;
+      }
+
+      const offset = Math.max(180, window.innerHeight * 0.36);
+      let current = 'home';
+      for (const item of NAV_ITEMS) {
+        const el = document.getElementById(item.id);
+        if (el) {
+          const top = el.getBoundingClientRect().top;
+          if (top <= offset) {
+            current = item.id;
+          }
+        }
+      }
+      setActiveId(current);
     };
-    window.addEventListener('scroll', handleScroll);
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth >= 1024) setIsMenuOpen(false);
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white/80 backdrop-blur-sm shadow-md' : 'bg-transparent'}`}>
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          <a href="#home" className="flex items-center gap-2">
-            <span className="w-10 h-10 bg-secondary rounded-full flex items-center justify-center text-primary font-bold text-xl">S</span>
-            <span className="text-xl font-bold text-primary">Sudhanshu</span>
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 w-full surface-nav transition-all duration-300 ${
+        isScrolled ? 'surface-nav-scrolled' : ''
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="h-16 sm:h-[68px] flex items-center justify-between gap-4">
+          {/* Brand */}
+          <a
+            href="#home"
+            className="flex items-center gap-2.5 flex-shrink-0 group"
+            aria-label={`${SITE_INFO.brandFirst} ${SITE_INFO.brandLast} Home`}
+          >
+            <BrandMark className="w-9 h-9 sm:w-10 sm:h-10 transition-transform duration-300 group-hover:scale-105" />
+            <span className="leading-[1.08] font-extrabold text-[15px] sm:text-base tracking-tight text-ink">
+              <span className="block">{SITE_INFO.brandFirst}</span>
+              <span className="block text-accent">{SITE_INFO.brandLast}</span>
+            </span>
           </a>
 
-          <nav className="hidden md:flex items-center space-x-6">
-            {navLinks.map((link) => (
-              <a key={link.href} href={link.href} className="text-primary hover:text-secondary font-medium transition-colors">
-                {link.label}
-              </a>
-            ))}
-            <a href="#contact" className="bg-primary text-white px-5 py-2 rounded-full hover:bg-opacity-90 transition-all">
-              Contact
-            </a>
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Primary navigation">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeId === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  className={`relative px-3.5 py-2 text-[14px] font-semibold transition-colors ${
+                    isActive ? 'text-primary-dark' : 'text-ink hover:text-accent'
+                  }`}
+                >
+                  {item.label}
+                  <span
+                    className={`absolute left-3.5 right-3.5 bottom-0.5 h-[2.5px] rounded-full stripe-mix transition-all duration-200 origin-center ${
+                      isActive ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
+                    }`}
+                    aria-hidden="true"
+                  />
+                </a>
+              );
+            })}
           </nav>
 
-          <div className="md:hidden">
-            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="text-primary">
-              {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+          {/* Desktop CTA + Mobile Toggle */}
+          <div className="flex items-center gap-2.5">
+            <a
+              href="#contact"
+              className="hidden sm:inline-flex items-center gap-1.5 btn-accent px-5 py-2.5 rounded-full text-[13.5px] font-bold tracking-wide"
+            >
+              Let&apos;s Talk
+              <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setIsMenuOpen((prev) => !prev)}
+              aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMenuOpen}
+              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl badge-accent-soft text-accent transition-transform active:scale-95"
+            >
+              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
       </div>
-      
+
+      {/* Full-width crisp Mobile Drawer */}
       {isMenuOpen && (
-        <div className="md:hidden bg-white py-4">
-          <nav className="flex flex-col items-center space-y-4">
-            {navLinks.map((link) => (
-              <a key={link.href} href={link.href} onClick={() => setIsMenuOpen(false)} className="text-primary hover:text-secondary font-medium transition-colors">
-                {link.label}
-              </a>
-            ))}
-            <a href="#contact" onClick={() => setIsMenuOpen(false)} className="bg-primary text-white px-5 py-2 rounded-full hover:bg-opacity-90 transition-all">
-              Contact
+        <nav
+          className="lg:hidden border-t border-line bg-surface px-4 sm:px-6 py-4 shadow-lg"
+          aria-label="Mobile navigation"
+        >
+          <div className="max-w-7xl mx-auto flex flex-col gap-1">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeId === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`flex items-center justify-between px-4 py-3 rounded-xl text-[15px] font-semibold transition-colors ${
+                    isActive
+                      ? 'badge-accent-soft text-ink'
+                      : 'text-ink hover:bg-primary-soft'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {isActive && (
+                    <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
+                  )}
+                </a>
+              );
+            })}
+            <a
+              href="#contact"
+              onClick={() => setIsMenuOpen(false)}
+              className="mt-2 sm:hidden inline-flex items-center justify-center gap-2 btn-accent px-5 py-3 rounded-full text-[15px] font-bold"
+            >
+              Let&apos;s Talk
+              <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
             </a>
-          </nav>
-        </div>
+          </div>
+        </nav>
       )}
     </header>
   );

@@ -1,47 +1,44 @@
-
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <link rel="icon" href="/logo.png" />
+    <link rel="icon" type="image/png" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sudhanshu</title>
+    <title>Sudhanshu Kumar — Full Stack Developer &amp; Cybersecurity Enthusiast</title>
+    <meta
+      name="description"
+      content="Portfolio of Sudhanshu Kumar — Full Stack Developer, Cybersecurity Enthusiast, and AI/ML builder crafting modern, secure, and scalable web experiences."
+    />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
         theme: {
           extend: {
             colors: {
-              primary: '#2E4F4F',
-              secondary: '#FDB813',
-              'primary-dark': '#2C3E50',
-              'light-bg': '#F8F9FA',
-              'dark-text': '#343A40',
+              background: 'var(--color-background)',
+              surface: 'var(--color-surface)',
+              primary: 'var(--color-primary)',
+              'primary-dark': 'var(--color-primary-dark)',
+              'primary-soft': 'var(--color-primary-soft)',
+              accent: 'var(--color-accent)',
+              ink: 'var(--color-text)',
+              muted: 'var(--color-muted)',
             },
             fontFamily: {
-              sans: ['Poppins', 'sans-serif'],
+              sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
             },
           },
         },
       };
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <script type="importmap">
-{
-  "imports": {
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "react": "https://aistudiocdn.com/react@^19.2.0",
-    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.553.0"
-  }
-}
-</script>
-<link rel="stylesheet" href="/index.css">
-</head>
-  <body class="bg-white text-dark-text">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-background text-ink font-sans antialiased overflow-x-clip">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>
