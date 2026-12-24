@@ -1,0 +1,533 @@
+:root {
+  --color-background: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-primary: #079B94;
+  --color-primary-dark: #08736F;
+  --color-primary-soft: #DDF8F4;
+  --color-accent: #FF634F;
+  --color-text: #123B45;
+  --color-muted: #627C80;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-primary) 22%, var(--color-surface));
+    color: var(--color-text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+}
+
+/* ============================================================
+   Centralized Design System Helpers (55 / 25 / 20 White / Teal / Coral)
+   Strictly derived from the 8 :root color variables using color-mix()
+   ============================================================ */
+
+.surface-card {
+  background-color: var(--color-surface);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 16%, var(--color-surface));
+  box-shadow:
+    0 12px 32px -12px color-mix(in srgb, var(--color-primary-dark) 14%, transparent),
+    0 4px 12px -4px color-mix(in srgb, var(--color-primary) 8%, transparent);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.28s ease;
+}
+
+.surface-card:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 34%, var(--color-surface));
+  box-shadow:
+    0 22px 44px -16px color-mix(in srgb, var(--color-primary-dark) 20%, transparent),
+    0 8px 18px -6px color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+
+.surface-card-soft {
+  background: linear-gradient(
+    180deg,
+    var(--color-surface) 0%,
+    color-mix(in srgb, var(--color-primary-soft) 36%, var(--color-surface)) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--color-primary) 14%, var(--color-surface));
+  box-shadow: 0 12px 30px -14px color-mix(in srgb, var(--color-primary-dark) 12%, transparent);
+}
+
+.surface-card-accent {
+  background-color: var(--color-surface);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 20%, var(--color-surface));
+  box-shadow:
+    0 12px 32px -12px color-mix(in srgb, var(--color-primary-dark) 12%, transparent),
+    0 4px 12px -4px color-mix(in srgb, var(--color-accent) 8%, transparent);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.28s ease;
+}
+
+.surface-card-accent:hover {
+  border-color: color-mix(in srgb, var(--color-accent) 44%, var(--color-surface));
+  box-shadow:
+    0 22px 44px -16px color-mix(in srgb, var(--color-primary-dark) 16%, transparent),
+    0 8px 18px -6px color-mix(in srgb, var(--color-accent) 14%, transparent);
+}
+
+.surface-card-multi {
+  background-color: var(--color-surface);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 16%, var(--color-surface));
+  box-shadow:
+    0 12px 32px -12px color-mix(in srgb, var(--color-primary-dark) 14%, transparent),
+    0 4px 12px -4px color-mix(in srgb, var(--color-primary) 8%, transparent);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.28s ease;
+}
+
+.surface-card-multi:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 34%, var(--color-surface));
+  box-shadow:
+    0 22px 44px -16px color-mix(in srgb, var(--color-primary-dark) 20%, transparent),
+    0 8px 18px -6px color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+
+.surface-nav {
+  background-color: color-mix(in srgb, var(--color-surface) 94%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 14%, var(--color-surface));
+  box-shadow: 0 2px 14px -6px color-mix(in srgb, var(--color-primary-dark) 10%, transparent);
+}
+
+.surface-nav-scrolled {
+  background-color: color-mix(in srgb, var(--color-surface) 98%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 22%, var(--color-surface));
+  box-shadow:
+    0 10px 28px -12px color-mix(in srgb, var(--color-primary-dark) 18%, transparent),
+    0 2px 6px -2px color-mix(in srgb, var(--color-accent) 8%, transparent);
+}
+
+.surface-icon-chip-ink {
+  background: linear-gradient(
+    145deg,
+    var(--color-text) 0%,
+    var(--color-primary-dark) 100%
+  );
+  color: var(--color-surface);
+  box-shadow: 0 10px 20px -10px color-mix(in srgb, var(--color-text) 45%, transparent);
+}
+
+.surface-icon-chip-teal {
+  background: linear-gradient(
+    145deg,
+    var(--color-primary) 0%,
+    var(--color-primary-dark) 100%
+  );
+  color: var(--color-surface);
+  box-shadow: 0 10px 20px -10px color-mix(in srgb, var(--color-primary-dark) 42%, transparent);
+}
+
+.surface-icon-chip-coral {
+  background: linear-gradient(
+    145deg,
+    var(--color-accent) 0%,
+    color-mix(in srgb, var(--color-accent) 82%, var(--color-text)) 100%
+  );
+  color: var(--color-surface);
+  box-shadow: 0 10px 20px -10px color-mix(in srgb, var(--color-accent) 48%, transparent);
+}
+
+.stripe-teal {
+  background: linear-gradient(90deg, var(--color-primary-dark), var(--color-primary));
+}
+
+.stripe-coral {
+  background: linear-gradient(
+    90deg,
+    var(--color-accent),
+    color-mix(in srgb, var(--color-accent) 65%, var(--color-primary))
+  );
+}
+
+.stripe-ink {
+  background: linear-gradient(90deg, var(--color-text), var(--color-primary));
+}
+
+.stripe-mix {
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+}
+
+.badge-ink-soft {
+  background-color: color-mix(in srgb, var(--color-text) 10%, var(--color-surface));
+  color: var(--color-text);
+  border: 1px solid color-mix(in srgb, var(--color-text) 18%, var(--color-surface));
+}
+
+.badge-date-accent {
+  background-color: color-mix(in srgb, var(--color-accent) 13%, var(--color-surface));
+  color: color-mix(in srgb, var(--color-accent) 86%, var(--color-text));
+  border: 1px solid color-mix(in srgb, var(--color-accent) 26%, var(--color-surface));
+}
+
+.timeline-dot-accent {
+  background: linear-gradient(135deg, var(--color-accent), color-mix(in srgb, var(--color-accent) 84%, var(--color-primary-dark)));
+  border: 4px solid var(--color-surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 24%, transparent);
+}
+
+.cta-accent-bar {
+  background: linear-gradient(
+    90deg,
+    var(--color-primary-dark) 0%,
+    var(--color-primary) 52%,
+    var(--color-accent) 100%
+  );
+}
+
+.footer-bg {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-primary-soft) 28%, var(--color-background)) 0%,
+    color-mix(in srgb, var(--color-background) 92%, var(--color-accent) 8%) 52%,
+    color-mix(in srgb, var(--color-primary-soft) 44%, var(--color-background)) 100%
+  );
+}
+
+.social-pill-coral {
+  background-color: var(--color-accent);
+  color: var(--color-surface);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.social-pill-coral:hover {
+  transform: translateY(-2px);
+  background-color: var(--color-primary-dark);
+}
+
+.surface-icon-chip {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--color-primary-soft) 90%, var(--color-surface)) 0%,
+    color-mix(in srgb, var(--color-primary-soft) 45%, var(--color-surface)) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--color-primary) 16%, var(--color-surface));
+}
+
+.surface-icon-chip-accent {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--color-accent) 16%, var(--color-surface)) 0%,
+    color-mix(in srgb, var(--color-accent) 6%, var(--color-surface)) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--color-accent) 20%, var(--color-surface));
+}
+
+.badge-soft {
+  background-color: color-mix(in srgb, var(--color-primary-soft) 92%, var(--color-surface));
+  color: var(--color-primary-dark);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 18%, var(--color-surface));
+}
+
+.badge-accent-soft {
+  background-color: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface));
+  color: color-mix(in srgb, var(--color-accent) 88%, var(--color-text));
+  border: 1px solid color-mix(in srgb, var(--color-accent) 22%, var(--color-surface));
+}
+
+.badge-date {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 20%, var(--color-surface));
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+  color: var(--color-surface);
+  box-shadow: 0 12px 24px -8px color-mix(in srgb, var(--color-primary-dark) 44%, transparent);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s ease,
+              filter 0.22s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow: 0 16px 30px -10px color-mix(in srgb, var(--color-primary-dark) 52%, transparent);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-primary-dark);
+  border: 1.5px solid color-mix(in srgb, var(--color-primary) 42%, var(--color-surface));
+  box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--color-primary-dark) 18%, transparent);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.22s ease,
+              border-color 0.22s ease,
+              box-shadow 0.22s ease;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  background-color: color-mix(in srgb, var(--color-primary-soft) 55%, var(--color-surface));
+  border-color: var(--color-primary);
+  box-shadow: 0 12px 22px -10px color-mix(in srgb, var(--color-primary-dark) 24%, transparent);
+}
+
+.btn-accent {
+  background: linear-gradient(
+    135deg,
+    var(--color-accent) 0%,
+    color-mix(in srgb, var(--color-accent) 88%, var(--color-primary-dark)) 100%
+  );
+  color: var(--color-surface);
+  box-shadow: 0 12px 26px -8px color-mix(in srgb, var(--color-accent) 48%, transparent);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s ease,
+              filter 0.22s ease;
+}
+
+.btn-accent:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow: 0 16px 32px -10px color-mix(in srgb, var(--color-accent) 56%, transparent);
+}
+
+.btn-accent:active {
+  transform: translateY(0);
+}
+
+.section-tint-teal {
+  background: linear-gradient(
+    180deg,
+    var(--color-background) 0%,
+    color-mix(in srgb, var(--color-primary-soft) 34%, var(--color-background)) 50%,
+    var(--color-background) 100%
+  );
+}
+
+.section-tint-band {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-primary-soft) 28%, var(--color-background)) 0%,
+    color-mix(in srgb, var(--color-primary-soft) 52%, var(--color-background)) 100%
+  );
+}
+
+.cta-banner-bg {
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--color-primary-dark) 94%, var(--color-text)) 0%,
+    var(--color-primary-dark) 42%,
+    var(--color-primary) 100%
+  );
+  box-shadow: 0 28px 60px -24px color-mix(in srgb, var(--color-primary-dark) 48%, transparent);
+}
+
+.footer-surface-bar {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-primary-dark) 95%, var(--color-text)) 0%,
+    var(--color-primary-dark) 56%,
+    color-mix(in srgb, var(--color-accent) 88%, var(--color-primary-dark)) 100%
+  );
+  color: var(--color-surface);
+}
+
+.footer-bg {
+  background-color: var(--color-background);
+}
+
+.input-field {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1.5px solid color-mix(in srgb, var(--color-primary) 18%, var(--color-surface));
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.input-field::placeholder {
+  color: color-mix(in srgb, var(--color-muted) 74%, var(--color-surface));
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary) 14%, transparent);
+}
+
+.border-line {
+  border-color: color-mix(in srgb, var(--color-primary) 16%, var(--color-surface));
+}
+
+.border-line-soft {
+  border-color: color-mix(in srgb, var(--color-primary) 11%, var(--color-surface));
+}
+
+.project-shot-frame {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-primary-soft) 68%, var(--color-surface)) 0%,
+    color-mix(in srgb, var(--color-primary-soft) 42%, var(--color-surface)) 100%
+  );
+}
+
+.project-shot-inner {
+  background-color: var(--color-surface);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 18%, var(--color-surface));
+  box-shadow: 0 10px 26px -12px color-mix(in srgb, var(--color-text) 22%, transparent);
+}
+
+.stat-cell {
+  transition: background-color 0.22s ease;
+}
+
+.stat-cell:hover {
+  background-color: color-mix(in srgb, var(--color-primary-soft) 32%, var(--color-surface));
+}
+
+.illustration-blend {
+  filter: drop-shadow(0 20px 30px color-mix(in srgb, var(--color-primary-dark) 12%, transparent));
+}
+
+.timeline-line {
+  background: linear-gradient(
+    180deg,
+    var(--color-primary) 0%,
+    color-mix(in srgb, var(--color-primary) 42%, var(--color-primary-soft)) 88%,
+    transparent 100%
+  );
+}
+
+.timeline-dot {
+  background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+  border: 4px solid var(--color-surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 24%, transparent);
+}
+
+.nav-active-indicator {
+  background-color: var(--color-primary);
+}
+
+.social-pill {
+  background-color: color-mix(in srgb, var(--color-text) 90%, var(--color-primary-dark));
+  color: var(--color-surface);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.social-pill:hover {
+  transform: translateY(-2px);
+  background-color: var(--color-primary);
+}
+
+/* ============================================================
+   Subtle, Intentional Motion (reduced-motion safe)
+   ============================================================ */
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.2deg);
+  }
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 7s ease-in-out infinite;
+}
+
+.animate-pulse-dot {
+  animation: pulseDot 4.2s ease-in-out infinite;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Seamless dot pattern for decorative grids */
+.dot-grid {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-primary) 34%, transparent) 1.7px,
+    transparent 1.9px
+  );
+  background-size: 16px 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float-slow,
+  .animate-float-gentle,
+  .animate-pulse-dot {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .surface-card,
+  .btn-primary,
+  .btn-secondary,
+  .btn-accent,
+  .social-pill {
+    transition: none !important;
+  }
+}
