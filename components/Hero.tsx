@@ -62,7 +62,7 @@ const Hero: React.FC = () => {
                 <img
                   src="/images/hero-developer.png"
                   alt="3D illustration of Sudhanshu Kumar wearing glasses and a teal hoodie working on a silver laptop with an S monogram"
-                  className="w-full h-auto object-contain illustration-blend animate-float-slow select-none"
+                  className="w-full h-auto object-contain illustration-blend select-none"
                   width={1327}
                   height={1186}
                   fetchPriority="high"

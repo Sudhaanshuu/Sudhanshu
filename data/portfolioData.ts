@@ -1,3 +1,5 @@
+import { GITHUB_PROJECTS } from './githubProjectsData';
+
 export interface NavItem {
   href: string;
   id: string;
@@ -41,7 +43,7 @@ export interface LiveProjectItem {
   tags: string[];
   screenshot: {
     webp: string;
-    png: string;
+    png?: string;
     alt: string;
   };
   accent: 'teal' | 'coral' | 'multi';
@@ -112,7 +114,7 @@ export const NAV_ITEMS: NavItem[] = [
 export const HERO_STATS: StatItem[] = [
   {
     id: 'projects',
-    value: '10+',
+    value: '40+',
     label: 'Shipped Projects',
     note: 'Full-stack, AI & security builds',
   },
@@ -130,9 +132,9 @@ export const HERO_STATS: StatItem[] = [
   },
   {
     id: 'live',
-    value: '3',
+    value: '35+',
     label: 'Live Web Products',
-    note: 'Pixir.in, Medicsys & Mo-Library',
+    note: 'Pixir.in, Medicsys, Arogyam, VibeSift & more',
   },
 ];
 
@@ -218,56 +220,23 @@ export const VERIFIED_SKILL_GROUPS: SkillGroup[] = [
   },
 ];
 
-export const FEATURED_LIVE_PROJECTS: LiveProjectItem[] = [
-  {
-    id: 'pixir',
-    title: 'Pixir.in',
-    domainLabel: 'www.pixir.in',
-    url: 'https://www.pixir.in',
-    description:
-      'Client-side AI background remover powered by on-device WebGPU/WASM neural matting. Exports native HD & 4K cutouts directly in the browser with zero watermarks and zero cloud uploads.',
-    caption: 'pixir.in · In-browser AI background removal',
-    tags: ['On-Device AI', 'WebGPU / WASM', '4K Export'],
+export const FEATURED_LIVE_PROJECTS: LiveProjectItem[] = GITHUB_PROJECTS.slice(0, 10).map(
+  (proj) => ({
+    id: proj.id,
+    title: proj.title,
+    domainLabel: proj.domainLabel || proj.title,
+    url: proj.liveUrl || proj.repoUrl || 'https://github.com/sudhaanshuu',
+    description: proj.description,
+    caption: proj.caption,
+    tags: proj.tags,
     screenshot: {
-      webp: '/images/project-pixir.webp',
-      png: '/images/project-pixir.png',
-      alt: 'Screenshot of Pixir.in Free AI Background Remover landing page',
+      webp: proj.screenshot,
+      png: proj.screenshotFallback || proj.screenshot,
+      alt: proj.screenshotAlt,
     },
-    accent: 'teal',
-  },
-  {
-    id: 'medicsys',
-    title: 'Medicsys Pharmacy',
-    domainLabel: 'medicsyspharmacy.in',
-    url: 'https://medicsyspharmacy.in',
-    description:
-      'Multilingual (English, Hindi & Hinglish) pharmacy web platform featuring genuine medicine ordering, Rx upload, home delivery tracking, doctor consultancy, lab tests, and health guides.',
-    caption: 'medicsyspharmacy.in · Satanpur & Samastipur, Bihar',
-    tags: ['Multilingual UI', 'E-Commerce', 'Healthcare'],
-    screenshot: {
-      webp: '/images/project-medicsys.webp',
-      png: '/images/project-medicsys.png',
-      alt: 'Screenshot of Medicsys Pharmacy Satanpur landing page',
-    },
-    accent: 'coral',
-  },
-  {
-    id: 'molibrary',
-    title: 'Mo-Library',
-    domainLabel: 'mo-library.pixir.in',
-    url: 'https://mo-library.pixir.in/',
-    description:
-      'Personal library tracker to organize books by reading status, rate and review reads, add notes and highlights, track reading streaks and goals, and follow curated learning roadmaps.',
-    caption: 'mo-library.pixir.in · Personal reading & learning tracker',
-    tags: ['Personal Library', 'Reading Goals', 'Analytics'],
-    screenshot: {
-      webp: '/images/project-molibrary.webp',
-      png: '/images/project-molibrary.png',
-      alt: 'Screenshot of Mo-Library Track Your Reading Journey app',
-    },
-    accent: 'multi',
-  },
-];
+    accent: proj.accent,
+  })
+);
 
 export const EXPERIENCE_DATA: ExperienceItem[] = [
   {

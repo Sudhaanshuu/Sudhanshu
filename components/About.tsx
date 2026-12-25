@@ -57,7 +57,7 @@ const About: React.FC = () => {
                 <img
                   src="/images/about-laptop-shield.png"
                   alt="3D illustration of a silver laptop displaying code symbols with a teal security shield and padlock surrounded by botanical leaves"
-                  className="w-full h-auto object-contain illustration-blend animate-float-gentle select-none"
+                  className="w-full h-auto object-contain illustration-blend select-none"
                   width={1254}
                   height={1254}
                   loading="eager"
