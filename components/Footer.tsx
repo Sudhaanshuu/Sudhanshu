@@ -12,8 +12,15 @@ import {
   MapPin,
 } from 'lucide-react';
 import { FEATURED_LIVE_PROJECTS, SITE_INFO } from '../data/portfolioData';
+import { GITHUB_PROJECTS } from '../data/githubProjectsData';
 import BrandMark from './BrandMark';
 import { BotanicalLeafCluster } from './OrganicShapes';
+import { AppRoute } from './Header';
+
+interface FooterProps {
+  currentRoute: AppRoute;
+  onNavigate: (route: AppRoute, hash?: string) => void;
+}
 
 const QUICK_LINKS = [
   { href: '#home', label: 'Home' },
@@ -34,14 +41,33 @@ const SOCIAL_LINKS = [
   { href: SITE_INFO.socials.geeksforgeeks, label: 'GeeksforGeeks', icon: CodeSquare, coral: true },
 ];
 
-const Footer: React.FC = () => {
+const Footer: React.FC<FooterProps> = ({ currentRoute, onNavigate }) => {
+  const handleSectionLink = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onNavigate('/', sectionId);
+  };
+
+  const handleAllProjectsLink = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onNavigate('/projects');
+  };
+
   return (
     <footer className="relative bg-background border-t border-line overflow-hidden">
       <div className="relative z-10 max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-8 sm:pt-14 pb-6 sm:pb-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-8 items-start">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <a href="#home" className="inline-flex items-center gap-2.5 sm:gap-3 group">
+            <a
+              href="/#home"
+              onClick={(e) => handleSectionLink(e, 'home')}
+              className="inline-flex items-center gap-2.5 sm:gap-3 group"
+            >
               <BrandMark className="w-8 h-8 sm:w-11 sm:h-11 transition-transform duration-300 group-hover:scale-105" />
               <span className="leading-[1.08] font-extrabold text-base sm:text-xl tracking-tight text-ink">
                 <span className="block">{SITE_INFO.brandFirst}</span>
@@ -91,13 +117,23 @@ const Footer: React.FC = () => {
               {QUICK_LINKS.map((link) => (
                 <li key={link.href}>
                   <a
-                    href={link.href}
+                    href={`/${link.href}`}
+                    onClick={(e) => handleSectionLink(e, link.href.slice(1))}
                     className="font-medium text-muted hover:text-accent transition-colors"
                   >
                     {link.label}
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href="/projects"
+                  onClick={handleAllProjectsLink}
+                  className="font-bold text-primary-dark hover:text-accent transition-colors"
+                >
+                  All Builds
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -107,8 +143,8 @@ const Footer: React.FC = () => {
               <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
               Live Products
             </h3>
-            <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm">
-              {FEATURED_LIVE_PROJECTS.map((proj) => (
+            <ul className="space-y-2 sm:space-y-2.5 text-xs sm:text-sm">
+              {FEATURED_LIVE_PROJECTS.slice(0, 4).map((proj) => (
                 <li key={proj.id}>
                   <a
                     href={proj.url}
@@ -129,6 +165,15 @@ const Footer: React.FC = () => {
                 </li>
               ))}
             </ul>
+
+            <a
+              href="/projects"
+              onClick={handleAllProjectsLink}
+              className="mt-2.5 sm:mt-3 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-primary-dark hover:text-accent transition-colors"
+            >
+              <span>Explore all {GITHUB_PROJECTS.length} GitHub builds</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
           </div>
 
           {/* Contact & CTA Column */}
@@ -171,7 +216,8 @@ const Footer: React.FC = () => {
             </ul>
 
             <a
-              href="#contact"
+              href="/#contact"
+              onClick={(e) => handleSectionLink(e, 'contact')}
               className="mt-3.5 sm:mt-5 btn-accent inline-flex items-center gap-1.5 sm:gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold"
             >
               Hire Me
@@ -199,7 +245,16 @@ const Footer: React.FC = () => {
           </p>
 
           <a
-            href="#home"
+            href={currentRoute === '/projects' ? '/projects' : '/#home'}
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+              e.preventDefault();
+              if (currentRoute === '/projects') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              } else {
+                onNavigate('/', 'home');
+              }
+            }}
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full badge-soft text-[11px] sm:text-xs font-bold text-primary-dark hover:bg-primary hover:text-surface transition-colors"
             aria-label="Back to top"
           >

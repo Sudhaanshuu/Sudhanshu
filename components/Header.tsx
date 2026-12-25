@@ -3,16 +3,28 @@ import { ArrowRight, Menu, X } from 'lucide-react';
 import BrandMark from './BrandMark';
 import { NAV_ITEMS, SITE_INFO } from '../data/portfolioData';
 
-const Header: React.FC = () => {
+export type AppRoute = '/' | '/projects';
+
+interface HeaderProps {
+  currentRoute: AppRoute;
+  onNavigate: (route: AppRoute, hash?: string) => void;
+}
+
+const Header: React.FC<HeaderProps> = ({ currentRoute, onNavigate }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeId, setActiveId] = useState('home');
+  const [activeId, setActiveId] = useState(currentRoute === '/projects' ? 'projects' : 'home');
   const headerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
       setIsScrolled(y > 20);
+
+      if (currentRoute === '/projects') {
+        setActiveId('projects');
+        return;
+      }
 
       if (window.innerHeight + y >= document.documentElement.scrollHeight - 48) {
         setActiveId('contact');
@@ -45,7 +57,22 @@ const Header: React.FC = () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
     };
-  }, []);
+  }, [currentRoute]);
+
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    setIsMenuOpen(false);
+    if (currentRoute === '/projects' && sectionId === 'projects') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    setActiveId(sectionId);
+    onNavigate('/', sectionId);
+  };
 
   useEffect(() => {
     const onResize = () => {
@@ -66,7 +93,8 @@ const Header: React.FC = () => {
         <div className="h-14 sm:h-[68px] flex items-center justify-between gap-3 sm:gap-4">
           {/* Brand */}
           <a
-            href="#home"
+            href="/#home"
+            onClick={(e) => handleLinkClick(e, 'home')}
             className="flex items-center gap-2 sm:gap-2.5 flex-shrink-0 group"
             aria-label={`${SITE_INFO.brandFirst} ${SITE_INFO.brandLast} Home`}
           >
@@ -84,8 +112,8 @@ const Header: React.FC = () => {
               return (
                 <a
                   key={item.id}
-                  href={item.href}
-                  onClick={() => setActiveId(item.id)}
+                  href={`/${item.href}`}
+                  onClick={(e) => handleLinkClick(e, item.id)}
                   className={`relative px-3.5 py-2 text-[14px] font-semibold transition-colors ${
                     isActive ? 'text-primary-dark' : 'text-ink hover:text-accent'
                   }`}
@@ -105,7 +133,8 @@ const Header: React.FC = () => {
           {/* Desktop CTA + Mobile Toggle */}
           <div className="flex items-center gap-2.5">
             <a
-              href="#contact"
+              href="/#contact"
+              onClick={(e) => handleLinkClick(e, 'contact')}
               className="hidden sm:inline-flex items-center gap-1.5 btn-accent px-5 py-2.5 rounded-full text-[13.5px] font-bold tracking-wide"
             >
               Let&apos;s Talk
@@ -137,11 +166,8 @@ const Header: React.FC = () => {
               return (
                 <a
                   key={item.id}
-                  href={item.href}
-                  onClick={() => {
-                    setActiveId(item.id);
-                    setIsMenuOpen(false);
-                  }}
+                  href={`/${item.href}`}
+                  onClick={(e) => handleLinkClick(e, item.id)}
                   className={`flex items-center justify-between px-3.5 py-2 sm:px-4 sm:py-3 rounded-xl text-sm sm:text-[15px] font-semibold transition-colors ${
                     isActive
                       ? 'badge-accent-soft text-ink'
@@ -156,8 +182,8 @@ const Header: React.FC = () => {
               );
             })}
             <a
-              href="#contact"
-              onClick={() => setIsMenuOpen(false)}
+              href="/#contact"
+              onClick={(e) => handleLinkClick(e, 'contact')}
               className="mt-2 sm:hidden inline-flex items-center justify-center gap-2 btn-accent px-4 py-2.5 rounded-full text-sm font-bold"
             >
               Let&apos;s Talk
