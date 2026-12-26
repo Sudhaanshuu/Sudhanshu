@@ -490,7 +490,56 @@
   .btn-secondary,
   .btn-accent,
   .social-pill,
-  .social-pill-coral {
+  .social-pill-coral,
+  .book-spine {
     transition: none !important;
   }
+}
+
+/* ============================================================
+   Vertical Bookshelf Section Helpers
+   ============================================================ */
+
+.book-spine {
+  position: relative;
+  transform-origin: bottom center;
+  box-shadow:
+    inset 3px 0 6px rgba(255, 255, 255, 0.2),
+    inset -4px 0 8px rgba(10, 30, 36, 0.22),
+    3px 6px 14px -6px color-mix(in srgb, var(--color-text) 34%, transparent);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.22s ease;
+}
+
+.book-spine:hover {
+  box-shadow:
+    inset 3px 0 7px rgba(255, 255, 255, 0.26),
+    inset -4px 0 8px rgba(10, 30, 36, 0.24),
+    6px 16px 24px -10px color-mix(in srgb, var(--color-primary-dark) 42%, transparent);
+}
+
+.book-spine-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.bookshelf-ledge {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-primary-soft) 52%, var(--color-surface)) 0%,
+    color-mix(in srgb, var(--color-primary) 16%, var(--color-surface)) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--color-primary) 24%, var(--color-surface));
+  box-shadow:
+    0 10px 22px -12px color-mix(in srgb, var(--color-text) 28%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.bookshelf-ledge-under {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-primary-dark) 22%, transparent) 0%,
+    transparent 100%
+  );
 }
