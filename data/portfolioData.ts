@@ -83,6 +83,26 @@ export interface ArticleItem {
   url: string;
 }
 
+export type BookCategory = 'psychology' | 'novel' | 'technical';
+
+export type BookSpineTheme = 'teal-deep' | 'teal' | 'coral' | 'ink' | 'cream';
+
+export interface BookItem {
+  id: string;
+  title: string;
+  spineTitle: string;
+  author: string;
+  spineAuthor: string;
+  category: BookCategory;
+  categoryLabel: string;
+  theme: BookSpineTheme;
+  heightLevel: 'short' | 'medium' | 'tall' | 'extra';
+  widthLevel: 'slim' | 'standard' | 'thick';
+  tilt?: 'left' | 'right';
+  takeaway: string;
+  themes: string[];
+}
+
 export const SITE_INFO = {
   brandFirst: 'Sudhanshu',
   brandLast: 'Kumar',
@@ -402,5 +422,159 @@ export const PIXIR_ARTICLES: ArticleItem[] = [
     date: 'September 8, 2026',
     readTime: '7 min read',
     url: 'https://www.pixir.in/blog/background-remover-product-photos',
+  },
+];
+
+export const BOOKS_DATA: BookItem[] = [
+  {
+    id: 'courage-to-be-disliked',
+    title: 'The Courage to Be Disliked',
+    spineTitle: 'The Courage to Be Disliked',
+    author: 'Ichiro Kishimi & Fumitake Koga',
+    spineAuthor: 'Kishimi & Koga',
+    category: 'psychology',
+    categoryLabel: 'Psychology',
+    theme: 'teal-deep',
+    heightLevel: 'tall',
+    widthLevel: 'standard',
+    takeaway:
+      'An introduction to Adlerian psychology on separating your own tasks from others’ expectations, letting go of constant approval, and living deliberately in the present.',
+    themes: ['Adlerian Psychology', 'Boundaries', 'Self-Acceptance'],
+  },
+  {
+    id: 'surrounded-by-idiots',
+    title: 'Surrounded by Idiots',
+    spineTitle: 'Surrounded by Idiots',
+    author: 'Thomas Erikson',
+    spineAuthor: 'Erikson',
+    category: 'psychology',
+    categoryLabel: 'Psychology',
+    theme: 'coral',
+    heightLevel: 'short',
+    widthLevel: 'standard',
+    takeaway:
+      'A practical four-color behavioral lens (Red, Yellow, Green, Blue) that makes collaboration smoother by adapting how you communicate across working styles.',
+    themes: ['Communication', 'Team Dynamics', 'Behavior'],
+  },
+  {
+    id: 'thinking-fast-and-slow',
+    title: 'Thinking, Fast and Slow',
+    spineTitle: 'Thinking, Fast and Slow',
+    author: 'Daniel Kahneman',
+    spineAuthor: 'Kahneman',
+    category: 'psychology',
+    categoryLabel: 'Psychology',
+    theme: 'cream',
+    heightLevel: 'extra',
+    widthLevel: 'thick',
+    takeaway:
+      'Contrasts fast intuitive heuristics (System 1) with slower analytical reasoning (System 2), exposing everyday cognitive biases behind judgment and engineering trade-offs.',
+    themes: ['Cognitive Bias', 'Decision Making', 'Heuristics'],
+  },
+  {
+    id: 'mans-search-for-meaning',
+    title: "Man's Search for Meaning",
+    spineTitle: "Man's Search for Meaning",
+    author: 'Viktor E. Frankl',
+    spineAuthor: 'Frankl',
+    category: 'psychology',
+    categoryLabel: 'Psychology',
+    theme: 'ink',
+    heightLevel: 'medium',
+    widthLevel: 'slim',
+    takeaway:
+      'A profound reflection on resilience and logotherapy: even under extreme constraint, purpose and how we choose to respond remain uniquely ours.',
+    themes: ['Resilience', 'Logotherapy', 'Purpose'],
+  },
+  {
+    id: '1984',
+    title: '1984',
+    spineTitle: '1984',
+    author: 'George Orwell',
+    spineAuthor: 'Orwell',
+    category: 'novel',
+    categoryLabel: 'Novel',
+    theme: 'coral',
+    heightLevel: 'medium',
+    widthLevel: 'slim',
+    takeaway:
+      'A stark cautionary classic on ubiquitous surveillance, controlled language, and why user privacy and independent thought must be engineered, not assumed.',
+    themes: ['Dystopian Fiction', 'Privacy', 'Critical Thought'],
+  },
+  {
+    id: 'the-alchemist',
+    title: 'The Alchemist',
+    spineTitle: 'The Alchemist',
+    author: 'Paulo Coelho',
+    spineAuthor: 'Coelho',
+    category: 'novel',
+    categoryLabel: 'Novel',
+    theme: 'teal',
+    heightLevel: 'short',
+    widthLevel: 'slim',
+    takeaway:
+      'A concise philosophical fable about staying curious, committing to an unfamiliar path, and recognizing how the craft of the journey transforms the builder.',
+    themes: ['Philosophical Novel', 'Curiosity', 'Persistence'],
+  },
+  {
+    id: 'the-cuckoos-egg',
+    title: "The Cuckoo's Egg",
+    spineTitle: "The Cuckoo's Egg",
+    author: 'Clifford Stoll',
+    spineAuthor: 'Stoll',
+    category: 'technical',
+    categoryLabel: 'Technical',
+    theme: 'ink',
+    heightLevel: 'tall',
+    widthLevel: 'standard',
+    takeaway:
+      'The true story of tracing a 75-cent accounting anomaly in 1986 into an international cyber-espionage trail — pure methodical curiosity and forensic patience.',
+    themes: ['Cybersecurity', 'Forensics', 'Systems'],
+  },
+  {
+    id: 'sandworm',
+    title: 'Sandworm',
+    spineTitle: 'Sandworm',
+    author: 'Andy Greenberg',
+    spineAuthor: 'Greenberg',
+    category: 'technical',
+    categoryLabel: 'Technical',
+    theme: 'teal-deep',
+    heightLevel: 'tall',
+    widthLevel: 'standard',
+    takeaway:
+      'Investigative reporting on NotPetya and state-grade cyber operations, showing how everyday infrastructure and software supply chains carry real-world stakes.',
+    themes: ['Threat Intel', 'Critical Infra', 'AppSec'],
+  },
+  {
+    id: 'security-engineering',
+    title: 'Security Engineering',
+    spineTitle: 'Security Engineering',
+    author: 'Ross Anderson',
+    spineAuthor: 'Anderson',
+    category: 'technical',
+    categoryLabel: 'Technical',
+    theme: 'cream',
+    heightLevel: 'extra',
+    widthLevel: 'thick',
+    takeaway:
+      'The comprehensive treatise on designing dependable systems against real adversaries — balancing cryptography, protocols, economics, and human psychology.',
+    themes: ['Threat Modeling', 'Cryptography', 'Dependability'],
+  },
+  {
+    id: 'the-alignment-problem',
+    title: 'The Alignment Problem',
+    spineTitle: 'The Alignment Problem',
+    author: 'Brian Christian',
+    spineAuthor: 'Christian',
+    category: 'technical',
+    categoryLabel: 'Technical',
+    theme: 'teal',
+    heightLevel: 'tall',
+    widthLevel: 'standard',
+    tilt: 'right',
+    takeaway:
+      'Bridges machine learning history, reward misspecification, and model interpretability — essential perspective when building applied AI systems people rely on.',
+    themes: ['AI Safety', 'Machine Learning', 'Interpretability'],
   },
 ];
